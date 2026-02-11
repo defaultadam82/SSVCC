@@ -1,80 +1,299 @@
-# SSVCC
-New Website
-<!DOCTYPE html>
+/
+├── index.html
+├── README.md
+├── .gitattributes
+├── assets/
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   └── main.js
+│   └── images/
+│       └── logo.png        ← your real logo here
+└── pages/
+    ├── committee.html
+    ├── policies.html
+    └── kit.html
+    
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}South Shields Velo CC{% endblock %}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { navy: '#0F172A', teal: '#14B8A6' } } } };
-  </script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .logo-font { font-family: 'Space Grotesk', sans-serif; }
-    .velo-badge { animation: spinMix 40s linear infinite; }
-    @keyframes spinMix {
-      from { transform: rotate(0deg); filter: hue-rotate(0deg) drop-shadow(0 25px 25px rgb(20 184 166 / 0.4)); }
-      to { transform: rotate(360deg); filter: hue-rotate(360deg) drop-shadow(0 25px 25px rgb(20 184 166 / 0.4)); }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>South Shields Velo CC</ href="assets/css/styles.css">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
-<body class="bg-zinc-950 text-white">
-  <!-- Top Nav -->
-  <nav class="fixed top-0 w-full bg-zinc-950/95 backdrop-blur-md z-50 border-b border-teal-900">
-    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="/" class="flex items-center gap-3">
-        <svg width="48" height="48" viewBox="0 0 320 320" class="velo-badge cursor-pointer" onclick="this.style.animationDuration='3s'; setTimeout(()=>this.style.animationDuration='40s',3000)">
-          <circle cx="160" cy="160" r="150" fill="none" stroke="#14B8A6" stroke-width="12" stroke-opacity="0.2"/>
-          <circle cx="160" cy="160" r="150" fill="none" stroke="#14B8A6" stroke-width="8"/>
-          <circle cx="160" cy="160" r="110" fill="#0F172A"/>
-          <circle cx="120" cy="180" r="25" fill="none" stroke="#fff" stroke-width="14"/>
-          <circle cx="200" cy="180" r="25" fill="none" stroke="#fff" stroke-width="14"/>
-          <line x1="130" y1="180" x2="190" y2="180" stroke="#fff" stroke-width="14"/>
-          <polygon points="160,140 175,170 145,170" fill="#14B8A6"/>
-          <text x="160" y="95" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" class="logo-font">SS</text>
-          <text x="160" y="225" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" class="logo-font">CC</text>
-        </svg>
-        <span class="logo-font text-2xl font-bold tracking-tighter">South Shields Velo</span>
-      </a>
-      <div class="flex gap-8 text-sm font-medium">
-        <a href="/" class="hover:text-teal-400">Home</a>
-        <a href="/about" class="hover:text-teal-400">About</a>
-        <a href="/rides" class="hover:text-teal-400">Rides</a>
-        <a href="/pups" class="hover:text-teal-400">Velo Pups</a>
-        <a href="/membership" class="hover:text-teal-400">Join</a>
-        <a href="/gallery" class="hover:text-teal-400">Gallery</a>
+
+<body>
+
+<!-- INTRO ANIMATION -->
+<div class="intro-overlay" id="intro">
+  <div class="intro-wrap">
+    <div class="intro-logo"><img src="assets/images/logo.png" alt="SSVCC Logo"></div>
+    <button id="introDismiss" class="button outline">Enter site</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="SSVCC">
+      <span>South Shields Velo CC</span>
+    </a>
+    <nav id="site-nav" class="site-nav">
+      <ul>
+        <li><a href="#calendar">Calendar</a></li>
+        <li><a href="pages/kit.html">Kit</a></li>
+        <li><a href="pages/policies.html">Policies</a></li>
+        <li><a href="pages/committee.html">Committee</a></li>
+        <li class="cta"><a class="button" onclick="netlifyIdentity.open()">Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="calendar" class="section-alt container">
+
+    <h1>Club Calendar & GPX Upload</h1>
+
+    <div class="calendar-grid">
+
+      <!-- EVENTS -->
+      <div class="cal-card">
+        <h2>Upcoming Rides</h2>
+        <ul id="eventList" class="event-list"></ul>
       </div>
-      <a href="/membership" class="bg-teal-400 hover:bg-teal-300 text-navy font-semibold px-6 py-3 rounded-2xl transition">Join the Club</a>
+
+      <!-- GPX UPLOAD PANEL -->
+      <aside class="cal-card">
+        <h2>Upload GPX (Members Only)</h2>
+
+        <div data-netlify-identity-button></div>
+
+        <form id="uploadForm" hidden>
+          <label>Ride Title</label>
+          <input type="text" id="rideTitle" required>
+
+          <label>Start Time</label>
+          <input type="datetime-local" id="rideStart" required>
+
+          <label>Upload GPX File</label>
+          <input type="file" id="gpxFile" accept=".gpx">
+
+          <button type="submit" class="button primary">Add to Calendar</button>
+          <button type="button" class="button" id="saveOnly">Save GPX Only</button>
+        </form>
+
+        <h3>Saved GPX Bank</h3>
+        <ul id="gpxBank" class="event-list"></ul>
+      </aside>
+
     </div>
-  </nav>
 
-  {% block content %}{% endblock %}
+  </section>
+</main>
 
-  <footer class="bg-black py-16 mt-24">
-    <div class="max-w-6xl mx-auto px-6 text-center">
-      <div class="flex justify-center gap-10 text-3xl mb-8">
-        <a href="https://www.facebook.com/southshieldsvelo/" target="_blank" class="hover:text-teal-400"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://twitter.com/SSVCC1" target="_blank" class="hover:text-teal-400"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://www.instagram.com/southshieldsvelocc/" target="_blank" class="hover:text-teal-400"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.youtube.com/channel/UCDdTo17s0oP52Oxus2fIpMQ" target="_blank" class="hover:text-teal-400"><i class="fa-brands fa-youtube"></i></a>
-      </div>
-      <p class="text-zinc-500">South Shields Velo Cycling Club • Est. 2014 • Ride safe, ride together</p>
-    </div>
-  </footer>
-
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      {% for category, msg in messages %}
-        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
-          <i class="fa-solid fa-check-circle"></i>
-          <span>{{ msg }}</span>
-        </div>
-      {% endfor %}
-    {% endif %}
-  {% endwith %}
 </body>
 </html>
+
+:root{
+  --brand:#0D2A59;
+  --brand-2:#1480CC;
+  --hi-vis:#B7E21A;
+  --accent:#FFD166;
+  --bg:#0B0F17;
+  --panel:#0F1422;
+  --ink:#EAF2FF;
+  --muted:#A9B7CE;
+}
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+/* Intro animation */
+.intro-overlay{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg);
+  z-index:9999;
+}
+.intro-logo{
+  animation:spin 2s linear;
+}
+@keyframes spin{
+  0%{transform:rotate(0);}
+  100%{transform:rotate(360deg);}
+}
+
+/* Buttons */
+.button{
+  padding:.6rem 1rem;
+  border:1px solid var(--brand-2);
+  background:var(--brand-2);
+  color:#fff;
+  border-radius:.3rem;
+  cursor:pointer;
+}
+.button.outline{
+  background:transparent;
+  border-color:var(--hi-vis);
+  color:var(--hi-vis);
+}
+
+/* Header */
+.site-header{background:#000;padding:1rem;}
+.logo img{width:40px;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;}
+
+/* Calendar layout */
+.calendar-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+}
+.cal-card{
+  background:var(--panel);
+  padding:1rem;
+  border-radius:.4rem;
+}
+.event-list{
+  list-style:none;
+  padding:0;
+}
+.event-item{
+  padding:.5rem;
+  background:#111;
+  margin:.3rem 0;
+  border-radius:.3rem;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+
+  /* INTRO DISMISS */
+  const intro = document.getElementById("intro");
+  document.getElementById("introDismiss").onclick = () => intro.style.display = "none";
+
+  /* ELEMENTS */
+  const form = document.getElementById("uploadForm");
+  const title = document.getElementById("rideTitle");
+  const start = document.getElementById("rideStart");
+  const gpxFile = document.getElementById("gpxFile");
+  const gpxBank = document.getElementById("gpxBank");
+  const eventList = document.getElementById("eventList");
+
+  /* STORAGE */
+  let stored = JSON.parse(localStorage.getItem("gpxtool") || "[]");
+  let events = JSON.parse(localStorage.getItem("events") || "[]");
+
+  /* NETLIFY IDENTITY */
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", u => form.hidden = !u);
+    window.netlifyIdentity.on("login", () => form.hidden = false);
+    window.netlifyIdentity.on("logout", () => form.hidden = true);
+  }
+
+  /* RENDER FUNCTION */
+  function render() {
+    gpxBank.innerHTML = "";
+    stored.forEach(g => {
+      gpxBank.innerHTML += `<li class='event-item'>${g.name}</li>`;
+    });
+
+    eventList.innerHTML = "";
+    events.forEach((ev, i) => {
+      eventList.innerHTML += `
+      <li class='event-item'>
+        <strong>${ev.title}</strong><br>${ev.start}<br>
+        <button onclick='downloadICS(${i})'>Export .ICS</button>
+      </li>`;
+    });
+  }
+
+  /* SAVE ONLY */
+  document.getElementById("saveOnly").onclick = () => {
+    const f = gpxFile.files[0];
+    if (!f) return alert("Choose GPX");
+    const r = new FileReader();
+    r.onload = () => {
+      stored.push({ name: f.name, data: r.result });
+      localStorage.setItem("gpxtool", JSON.stringify(stored));
+      render();
+    };
+    r.readAsText(f);
+  };
+
+  /* FORM SUBMIT → EVENT CREATION */
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const f = gpxFile.files[0];
+    if (!f) return createEvent(null);
+
+    const r = new FileReader();
+    r.onload = () => {
+      const gData = { name: f.name, data: r.result };
+      stored.push(gData);
+      localStorage.setItem("gpxtool", JSON.stringify(stored));
+      createEvent(gData);
+    };
+    r.readAsText(f);
+  };
+
+  function createEvent(g) {
+    events.push({ title: title.value, start: start.value, gpx: g });
+    localStorage.setItem("events", JSON.stringify(events));
+    render();
+  }
+
+  /* ICS EXPORT */
+  window.downloadICS = function(i) {
+    const ev = events[i];
+    const startDate = new Date(ev.start);
+    const endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+
+    const fmt = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+
+    const ics =
+`BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${ev.title}
+DTSTART:${fmt(startDate)}
+DTEND:${fmt(endDate)}
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ride Reminder
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+
+    const blob = new Blob([ics], { type: "text/calendar" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ride.ics";
+    a.click();
+  };
+
+  render();
+});
+<html><body><h1>Committee Page</h1></b
+<html><body><h1>Policies & Safeguarding</h1></body></html>
+<html><body><h1>Club Kit</h1></body></html>
+
+# South Shields Velo CC Website
+
+This is the official SSVCC site including:
+
+- Animated logo intro
+- GPX upload + GPX bank
+- Calendar event builder
+- ICS export with reminders
+- Netlify Identity login integration
+
+Deploy via Netlify or GitHub → Netlify Continuous Deploym
+* text=auto
