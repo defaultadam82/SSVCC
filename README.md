@@ -1,2 +1,1 @@
-# SSVCC Site
-GitHub-ready version.
+# SSVCC Full Production Build
